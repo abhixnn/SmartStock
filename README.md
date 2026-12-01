@@ -1,0 +1,2 @@
+# SmartStock
+SmartStock Inventory Management
