@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartStock | Inventory Management</title>
+
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=rOzB_fSPViaUtYsTpURg15Y8XEZt1pQM1oMVYQPsRCEZ56naFj1YvTOdxkKZp5v-sKyf6UdO-QHDGkSm8OZIPrD_VPE0QWeYGIg2xwe8s9Wsr3ZBfjRwcswW7IveAD6UX1mnoYmMzwb1eEJ9feZD6tKoXVmSt9Q4TytRzbLtrbmdaWpcPf2j7rq6zG59D9g7mBUodnLGpVLbtBDHu4hYwt3oxE8GaP5p1YH-BtyzMZZEIjMZ84zkJxxcJyiaaXVhOCSli0BRb5mo1RodjRp336NQkMjlJ4H80xbLpahLv3QL776pD5yDc2qMks-OWMPgpUQexleqLKUzT9JpDOTw-NpTxa4HRSANvxENTKdo1CChlZiHo9j_HpxHGb6vTydaEXyqzbAhsvZ0P-GbJIqCa5JUIhOPG0XeXTx1rBoSvefHAlrS_mJg-TMHhfaJrOedT_gzVSIj0H1rzumZ_Ie89NqOYiuTN4wEqWCB5mWDNhA0ck6UQdjSVpyfQt0qoImJMea2TZLl2f38nwnBXa9xhwBZ3wvcwn_Wtg3-qoxVU_Dwv89WdILQw0-_YtTA5kRlC19voaWpOw6h7bUCzc9SM43dzoYCV__nN4NFf9xPPuWytelxvXLl_wpZgMBTfrjymV5Fc0ldsQTZ4I3bu3YLicYYWNeeBFM3JQ5uXvwS4g3jSxzIYFp1GvihOW8fKThguG6GhmuzRPNYKcMFzOKgAwtjBY5BveuSny5_47tGqQOuBWqHA3OZ3uwsvudkjIvPgG_Z7vTyHw4o5lb-lBkspuQu5B6p8wJ-0KrGm54T-XPva6pS4IItIgPOC5RY5YUTqSR70MBNtJa2JU9qVtr5A7XK_IQI9TZK09A_Xc0are8RD9BckyMiQLZrMVTBtxAxZGnwW6bT05AbVtQ9zQ6arQ2KB4JImEk4f_6wRZyl6dM2LRjgTxJkPJd6rbpDZUUAZbh7D48etq9raozaqPSOFc4vxA2R9GMG-9ZCboXRZCiKUgsPcqs5TV-CVdUAeDiBh7DyY1RkkZrxbpEAv8mUpKlHd14ONJOhehcpZr_-HUAF5nME35jKwFqQHKQpkBzUTytDbIF9V9SLzgahaZUGB4Wm4r1lvSYNoGwYFLQWBHgmN3qQPXJbL4h9qJC5iM255FpRPLybu0-hGSvTUpnepk5lnRYuGdsIt2_PZII3kjjkqx_EdKh3bpUi5FXQnLZPP7sOnlo24evfMgw1Q2kp23Aew8e4-GO_94_c2pdzVnV-aQCPeXtl6z2W4uc22BQiUWXqi84b7KjNqem1RNXw5BDbCNGImbBH1IQH0vdkfzHs-c457NcfZKjnp3WDcKiitNBAc_FhoVD1LhsiNu0voa8r9sYXrgr0tb_6xKIxFsMTmeWG97oqiyvfCbwbjqiR1XnLMV2GjAEEaBjvyhWpQU5U52A-b0-mkQ-0e18Y99ZBhxYJWsA33gfAfNiCvREjW84vldcz_PybWav6OKftyc326kh26PDxd4Fg8-kZUjZDLE9wivhieNT47FijhwpSDyYfPP9W_mRATe47tWrFFTA0gg1eMX-vGOWMG1ruoNWh7a5I3BWIyAD6d--a4MlNnN8OhQ2BuEYzp4PUd5_4t9W62ryXAq7nprdawfxE98GwwOtdNg3oAx_wVm-y4XCQYpdD7MNNONtnogUiaml4T3bLP4Zep55Wo-4ulDVG9jTCgmATlHiixDsdTIVeZCx1" nonce="42ce5a378028332077cca1b1471c2efd" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9tYWlsLWF0dGFjaG1lbnQuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2F0dGFjaG1lbnQvdS8wLz91aT0yJmlrPWQxNjk3OWNhNzkmYXR0aWQ9MC4xJnBlcm1tc2dpZD1tc2ctYTpyLTY4MjExOTg3NjQyMTAwODkzMjEmdGg9MWExMDA4Yjg5ZTk3NTIyZSZ2aWV3PWF0dCZkaXNwPXNhZmUmcmVhbGF0dGlkPWZfbXVzMWVsaWIwJnp3JnNhZGRiYXQ9QU5HamRKOUVqRGdzRGFwbWIzTkh1SkNfVHNHWDFwMElaWERYWG9zR1JEaVg0cTE3dThBUHZ3TTQyaUZnOE1TOHZ4TmxTY2JPTmE4bEtoY0VyeWJWdGozeWF3XzEzdHNISGJoTS12anR5MnJ2Y1R5VUt1akIzeWhQbkhHaUpINnhiSndON2g2NWR3UkdrTmZiT01BZ2l1bVNyWlExd1JObzhsaWJUbmc3LUVUZm9xc3hrclZJVWpvUFk4aTFJM3NLZmtOQnNhanBWSFFnYnhhM1QyZUlqNWVia0NhYzNoeUdLaW94YkEtanNPUjFyeWpZU3Z4ZHJQX3FzenhsZEJHWU5jOTIxTFh1RHZhQ1MwNHZUTFc0SEVCWlIxQVZyU0d2SnNaeFNSQ2tveUNPREl3LWpYbUpDeDQ0dnIySGtfbHdydm5FWFBpSllSTWhCTTVuUFh2NjkzNE96X2RHQVlHd0hmSTB6ZE5MaTdyN3psamlJa1BLQXk3NkJKU0VKQjdTRFJsamg3NFZlMV9wcERTRWcwVGc4cnB4QzNFNmdxMG1aUUFtUUF1TDZ4UE9OVW5QTlFWSUNVc0xhRkFFa2VCZDVDSmdNQnJhVXRlZ09CRnYxSkZScldZa2JCVGtoclVObk5RZXF5Q1YtaDNVQWxKUWlMZDhIa3VOVms5VzVCM3Vuc21fWmVaUTdVekMwN2phc01ZcWtHZWcxQldxQWVpY0VOLTRHbkxaWGZ1U0tBYzF2UlB2emdUZ1MyelpQb2NRWTBFbDhvSHZxNktnWWpPNEE1SlNaT1diS1NHczRCRkdNQ2NEb0VfQ012cXBRdXBxV1dzNk9qSnB5U0Y3Z2w4UmJsR0hrUXB6dkw0eFFLQUQ3aVBKeFZicmRndEZHdzFvN0EzaHBkV2pYMlpJU2dsYlZ4dXVoWE1UUHJramdueGR1YUxldUJ2MmliOHdVRU1Fc040cURqR2JJdHdRY1psYUlQVWpTQzZQQTNjWFFoYWRDOWp5cVFVbzlJVjVCSG1ER2VZdzQzdHFRel9LcERzTFkwOExKdjU0d045SVpOczloSEU5azdGbHRHSExOZkt6aGtERU1iM1VJUFdONThEX1JsX053dFRWU29NdjAyYnFxRk9lV0s3b1Nmdk5PRVJvZHdCQzRpT0NlUlIyX2JMaGlQNm1nSXJRTkd5Wl9NQ3lsVUpNdnFqVUYwRnN2Mk9iampNQUdiRVRKNnYxbjdKb3lSa2J1UXVXR0NnaW1RMk5vTHhuRy1mYWFRYmhLNDc2WHpza2JJWXh1cnhCZ1JkSnMxdDFfRXVLcGJxdUg3VEtMY3FpX3pNTHJqMk4wcFE5anZVZTdzZWhwbThBemw1U0cwX0V5OExRYmNXZGxqVDhwY0MybDlRSlBBejlVUXdUbF9BdXhBX2Nkdw"/><style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Inter, Arial, sans-serif;
+    }
+
+    :root {
+        --primary: #4f46e5;
+        --primary-dark: #3730a3;
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #172033;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --green: #16a34a;
+        --red: #dc2626;
+        --orange: #ea580c;
+        --blue: #2563eb;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 250px;
+        height: 100vh;
+        background: #111827;
+        color: white;
+        padding: 22px 15px;
+        z-index: 100;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 35px;
+        padding: 0 10px;
+    }
+
+    .logo-icon {
+        background: var(--primary);
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+    }
+
+    .menu-title {
+        color: #9ca3af;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 20px 10px 8px;
+    }
+
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        margin: 4px 0;
+        border-radius: 8px;
+        color: #d1d5db;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+        background: var(--primary);
+        color: white;
+    }
+
+    .nav-item span:first-child {
+        width: 22px;
+        text-align: center;
+    }
+
+    /* MAIN */
+    .main {
+        margin-left: 250px;
+        min-height: 100vh;
+    }
+
+    .topbar {
+        height: 72px;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+
+    .search {
+        width: 350px;
+        position: relative;
+    }
+
+    .search input {
+        width: 100%;
+        padding: 11px 15px 11px 40px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        outline: none;
+    }
+
+    .search span {
+        position: absolute;
+        left: 14px;
+        top: 10px;
+    }
+
+    .profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        background: #e0e7ff;
+        color: var(--primary);
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-weight: bold;
+    }
+
+    .content {
+        padding: 30px;
+    }
+
+    .page {
+        display: none;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+    }
+
+    .page-header p {
+        color: var(--muted);
+        margin-top: 5px;
+    }
+
+    /* BUTTONS */
+    button {
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn {
+        padding: 11px 17px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-dark);
+    }
+
+    .btn-light {
+        background: white;
+        border: 1px solid var(--border);
+        color: var(--text);
+    }
+
+    /* CARDS */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .stat-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .stat-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+    }
+
+    .purple { background: #ede9fe; }
+    .blue-bg { background: #dbeafe; }
+    .green-bg { background: #dcfce7; }
+    .red-bg { background: #fee2e2; }
+
+    .stat-card h3 {
+        margin-top: 15px;
+        font-size: 25px;
+    }
+
+    .stat-card p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .positive {
+        color: var(--green);
+    }
+
+    .negative {
+        color: var(--red);
+    }
+
+    /* DASHBOARD GRID */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .card-header h2 {
+        font-size: 17px;
+    }
+
+    /* TABLE */
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        text-align: left;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        text-transform: uppercase;
+    }
+
+    td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #f0f1f3;
+        font-size: 14px;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    .badge {
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .badge-green {
+        color: #166534;
+        background: #dcfce7;
+    }
+
+    .badge-red {
+        color: #991b1b;
+        background: #fee2e2;
+    }
+
+    .badge-orange {
+        color: #9a3412;
+        background: #ffedd5;
+    }
+
+    .badge-blue {
+        color: #1e40af;
+        background: #dbeafe;
+    }
+
+    /* ALERT */
+    .alert-item {
+        display: flex;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .alert-item:last-child {
+        border-bottom: none;
+    }
+
+    .alert-icon {
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+    }
+
+    .alert-content strong {
+        display: block;
+        font-size: 14px;
+    }
+
+    .alert-content small {
+        color: var(--muted);
+        display: block;
+        margin-top: 4px;
+    }
+
+    /* CHART */
+    .chart {
+        height: 230px;
+        display: flex;
+        align-items: flex-end;
+        gap: 18px;
+        padding: 20px 10px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .bar-wrapper {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 3px;
+    }
+
+    .bar {
+        width: 45%;
+        background: var(--primary);
+        border-radius: 5px 5px 0 0;
+        min-height: 8px;
+    }
+
+    .bar.secondary {
+        background: #c7d2fe;
+    }
+
+    .months {
+        display: flex;
+        justify-content: space-around;
+        color: var(--muted);
+        font-size: 11px;
+        padding-top: 8px;
+    }
+
+    /* FORMS */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: var(--primary);
+    }
+
+    /* REORDER */
+    .reorder-box {
+        background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+        border: 1px solid #c7d2fe;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 15px;
+    }
+
+    .reorder-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .formula {
+        background: white;
+        padding: 14px;
+        border-radius: 8px;
+        margin-top: 14px;
+        font-size: 13px;
+        color: #374151;
+    }
+
+    /* MOBILE */
+    .mobile-menu {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    @media(max-width: 1100px) {
+        .stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 750px) {
+        .sidebar {
+            transform: translateX(-100%);
+            transition: .3s;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .main {
+            margin-left: 0;
+        }
+
+        .mobile-menu {
+            display: block;
+        }
+
+        .topbar {
+            padding: 0 15px;
+        }
+
+        .search {
+            display: none;
+        }
+
+        .content {
+            padding: 18px;
+        }
+
+        .stats {
+            grid-template-columns: 1fr;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .page-header {
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .profile-info {
+            display: none;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">📦</div>
+        SmartStock
+    </div>
+
+    <div class="menu-title">Main</div>
+
+    <div class="nav-item active" onclick="showPage('dashboard', this)">
+        <span>📊</span> Dashboard
+    </div>
+
+    <div class="nav-item" onclick="showPage('products', this)">
+        <span>📦</span> Products
+    </div>
+
+    <div class="nav-item" onclick="showPage('purchases', this)">
+        <span>🛒</span> Purchases
+    </div>
+
+    <div class="nav-item" onclick="showPage('sales', this)">
+        <span>💰</span> Sales
+    </div>
+
+    <div class="nav-item" onclick="showPage('suppliers', this)">
+        <span>🚚</span> Suppliers
+    </div>
+
+    <div class="menu-title">Inventory</div>
+
+    <div class="nav-item" onclick="showPage('reorder', this)">
+        <span>⚠️</span> Alerts & Reorder
+    </div>
+
+    <div class="nav-item" onclick="showPage('reports', this)">
+        <span>📈</span> Reports
+    </div>
+
+    <div class="nav-item" onclick="showPage('activity', this)">
+        <span>📝</span> Activity Log
+    </div>
+
+    <div class="menu-title">System</div>
+
+    <div class="nav-item" onclick="showPage('admin', this)">
+        <span>⚙️</span> Admin
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+<main class="main">
+
+    <header class="topbar">
+
+        <div class="mobile-menu" onclick="toggleSidebar()">☰</div>
+
+        <div class="search">
+            <span>🔎</span>
+            <input type="text" placeholder="Search products, suppliers...">
+        </div>
+
+        <div class="profile">
+            <div>
+                <strong>Admin User</strong>
+                <small style="display:block;color:#6b7280">Inventory Manager</small>
+            </div>
+            <div class="avatar">AU</div>
+        </div>
+
+    </header>
+
+
+    <section class="content">
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="page active">
+
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your inventory overview.</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="showPage('purchases')">
+                    + New Purchase
+                </button>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Stock Value</span>
+                        <div class="stat-icon purple">💎</div>
+                    </div>
+                    <h3>₹8,42,500</h3>
+                    <p class="positive">↑ 8.2% from last month</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Products</span>
+                        <div class="stat-icon blue-bg">📦</div>
+                    </div>
+                    <h3>1,248</h3>
+                    <p>42 categories</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Low Stock</span>
+                        <div class="stat-icon red-bg">⚠️</div>
+                    </div>
+                    <h3>18</h3>
+                    <p class="negative">7 need immediate reorder</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Sales This Month</span>
+                        <div class="stat-icon green-bg">💰</div>
+                    </div>
+                    <h3>₹3,68,240</h3>
+                    <p class="positive">↑ 12.5% from last month</p>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Sales & Purchase Overview</h2>
+                            <select class="btn-light" style="padding:7px;border:1px solid #ddd;border-radius:6px">
+                                <option>Last 6 Months</option>
+                                <option>This Year</option>
+                            </select>
+                        </div>
+
+                        <div class="chart">
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:55%"></div>
+                                <div class="bar secondary" style="height:35%"></div>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:70%"></div>
+                                <div class="bar secondary" style="height:45%"></div>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:60%"></div>
+                                <div class="bar secondary" style="height:50%"></div>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:85%"></div>
+                                <div class="bar secondary" style="height:60%"></div>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:75%"></div>
+                                <div class="bar secondary" style="height:48%"></div>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:95%"></div>
+                                <div class="bar secondary" style="height:65%"></div>
+                            </div>
+                        </div>
+
+                        <div class="months">
+                            <span>May</span>
+                            <span>Jun</span>
+                            <span>Jul</span>
+                            <span>Aug</span>
+                            <span>Sep</span>
+                            <span>Oct</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h2>Top Selling Products</h2>
+                            <button class="btn btn-light" onclick="showPage('products')">
+                                View All
+                            </button>
+                        </div>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>SKU</th>
+                                    <th>Sold</th>
+                                    <th>Revenue</th>
+                                    <th>Status</th>
+                                </tr>
+                                </thead>
+
+                                <tbody>
+
+                                <tr>
+                                    <td><strong>Wireless Mouse</strong></td>
+                                    <td>WM-001</td>
+                                    <td>248</td>
+                                    <td>₹74,400</td>
+                                    <td><span class="badge badge-green">In Stock</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Mechanical Keyboard</strong></td>
+                                    <td>KB-002</td>
+                                    <td>186</td>
+                                    <td>₹2,23,200</td>
+                                    <td><span class="badge badge-green">In Stock</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>USB-C Hub</strong></td>
+                                    <td>HB-004</td>
+                                    <td>154</td>
+                                    <td>₹92,400</td>
+                                    <td><span class="badge badge-orange">Low Stock</span></td>
+                                </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ALERTS -->
+                <div>
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h2>Inventory Alerts</h2>
+                            <span class="badge badge-red">7 Critical</span>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon red-bg">🚨</div>
+                            <div class="alert-content">
+                                <strong>USB-C Hub</strong>
+                                <small>Only 8 units left • Reorder 50</small>
+                            </div>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon" style="background:#ffedd5">⚠️</div>
+                            <div class="alert-content">
+                                <strong>Wireless Earbuds</strong>
+                                <small>12 units left • Reorder 40</small>
+                            </div>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon red-bg">🚨</div>
+                            <div class="alert-content">
+                                <strong>HDMI Cable</strong>
+                                <small>0 units • Out of stock</small>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-light" style="width:100%;margin-top:15px"
+                                onclick="showPage('reorder')">
+                            View All Alerts
+                        </button>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h2>Recent Activity</h2>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon green-bg">↓</div>
+                            <div class="alert-content">
+                                <strong>Purchase received</strong>
+                                <small>50 Wireless Mouse • 10 min ago</small>
+                            </div>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon blue-bg">↑</div>
+                            <div class="alert-content">
+                                <strong>Sale completed</strong>
+                                <small>12 Mechanical Keyboard • 25 min ago</small>
+                            </div>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon purple">✏️</div>
+                            <div class="alert-content">
+                                <strong>Product updated</strong>
+                                <small>USB-C Hub • 1 hour ago</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+        <div id="products" class="page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Products / SKU</h1>
+                    <p>Manage your inventory products and stock levels.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openProductForm()">+ Add Product</button>
+            </div>
+
+            <div class="card">
+
+                <div class="form-grid" style="margin-bottom:20px">
+
+                    <div class="form-group">
+                        <label>Search</label>
+                        <input id="productSearch" onkeyup="filterProducts()" placeholder="Search SKU or product...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select>
+                            <option>All Categories</option>
+                            <option>Electronics</option>
+                            <option>Accessories</option>
+                            <option>Computers</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table id="productTable">
+
+                        <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Reorder Level</th>
+                            <th>Supplier</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr>
+                            <td><strong>Wireless Mouse</strong></td>
+                            <td>WM-001</td>
+                            <td>Accessories</td>
+                            <td>124</td>
+                            <td>30</td>
+                            <td>TechSource Ltd.</td>
+                            <td><span class="badge badge-green">Healthy</span></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Mechanical Keyboard</strong></td>
+                            <td>KB-002</td>
+                            <td>Accessories</td>
+                            <td>86</td>
+                            <td>25</td>
+                            <td>KeyPro Supplies</td>
+                            <td><span class="badge badge-green">Healthy</span></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>USB-C Hub</strong></td>
+                            <td>HB-004</td>
+                            <td>Electronics</td>
+                            <td>8</td>
+                            <td>25</td>
+                            <td>TechSource Ltd.</td>
+                            <td><span class="badge badge-orange">Low Stock</span></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>HDMI Cable</strong></td>
+                            <td>HD-008</td>
+                            <td>Electronics</td>
+                            <td>0</td>
+                            <td>20</td>
+                            <td>CableWorld</td>
+                            <td><span class="badge badge-red">Out of Stock</span></td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PURCHASES -->
+        <div id="purchases" class="page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Purchases / Stock In</h1>
+                    <p>Receive inventory from suppliers.</p>
+                </div>
+                <button class="btn btn-primary">+ New Purchase</button>
+            </div>
+
+            <div class="card">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Supplier</label>
+                        <select>
+                            <option>Select Supplier</option>
+                            <option>TechSource Ltd.</option>
+                            <option>KeyPro Supplies</option>
+                            <option>CableWorld</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Purchase Reference</label>
+                        <input placeholder="PO-2026-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product</label>
+                        <select>
+                            <option>Select Product</option>
+                            <option>Wireless Mouse</option>
+                            <option>Mechanical Keyboard</option>
+                            <option>USB-C Hub</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" min="1" placeholder="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Unit Cost</label>
+                        <input type="number" placeholder="₹">
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary" style="margin-top:20px">
+                    Record Purchase
+                </button>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Recent Purchases</h2>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Supplier</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr>
+                            <td>PO-2026-018</td>
+                            <td>TechSource Ltd.</td>
+                            <td>03 Oct 2026</td>
+                            <td>50</td>
+                            <td>₹18,500</td>
+                            <td><span class="badge badge-green">Received</span></td>
+                        </tr>
+                        <tr>
+                            <td>PO-2026-017</td>
+                            <td>KeyPro Supplies</td>
+                            <td>01 Oct 2026</td>
+                            <td>80</td>
+                            <td>₹62,000</td>
+                            <td><span class="badge badge-green">Received</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SALES -->
+        <div id="sales" class="page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Sales / Stock Out</h1>
+                    <p>Record outgoing inventory.</p>
+                </div>
+                <button class="btn btn-primary">+ New Sale</button>
+            </div>
+
+            <div class="card">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Customer</label>
+                        <input placeholder="Customer name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sales Reference</label>
+                        <input placeholder="INV-2026-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product</label>
+                        <select>
+                            <option>Select Product</option>
+                            <option>Wireless Mouse — 124 available</option>
+                            <option>Mechanical Keyboard — 86 available</option>
+                            <option>USB-C Hub — 8 available</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" min="1" placeholder="10">
+                    </div>
+
+                </div>
+
+                <div style="margin-top:15px;padding:12px;background:#fef2f2;color:#991b1b;border-radius:8px;font-size:13px">
+                    ⚠️ The system prevents sales when requested quantity exceeds available stock.
+                </div>
+
+                <button class="btn btn-primary" style="margin-top:20px">
+                    Complete Sale
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUPPLIERS -->
+        <div id="suppliers" class="page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Suppliers</h1>
+                    <p>Manage supplier information and lead times.</p>
+                </div>
+                <button class="btn btn-primary">+ Add Supplier</button>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Suppliers</span>
+                        <div class="stat-icon blue-bg">🚚</div>
+                    </div>
+                    <h3>36</h3>
+                    <p>Active suppliers</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Average Lead Time</span>
+                        <div class="stat-icon purple">⏱️</div>
+                    </div>
+                    <h3>6.4 Days</h3>
+                    <p>Across all suppliers</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Supplier</th>
+                        <th>Contact</th>
+                        <th>Lead Time</th>
+                        <th>Products</th>
+                        <th>Performance</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr>
+                        <td><strong>TechSource Ltd.</strong></td>
+                        <td>+91 98765 43210</td>
+                        <td>5 days</td>
+                        <td>42</td>
+                        <td><span class="badge badge-green">Excellent</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>KeyPro Supplies</strong></td>
+                        <td>+91 98470 12345</td>
+                        <td>7 days</td>
+                        <td>28</td>
+                        <td><span class="badge badge-green">Good</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>CableWorld</strong></td>
+                        <td>+91 99887 66554</td>
+                        <td>9 days</td>
+                        <td>35</td>
+                        <td><span class="badge badge-orange">Average</span></td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- REORDER -->
+        <div id="reorder" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Alerts & Reorder Recommendations</h1>
+                    <p>Intelligent recommendations based on consumption and supplier lead time.</p>
+                </div>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Reorder Required</span>
+                        <div class="stat-icon red-bg">🚨</div>
+                    </div>
+                    <h3>7</h3>
+                    <p>Immediate action required</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Low Stock</span>
+                        <div class="stat-icon purple">⚠️</div>
+                    </div>
+                    <h3>18</h3>
+                    <p>Below reorder level</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Out of Stock</span>
+                        <div class="stat-icon red-bg">📭</div>
+                    </div>
+                    <h3>3</h3>
+                    <p>Need immediate purchase</p>
+                </div>
+
+            </div>
+
+
+            <div class="reorder-box">
+
+                <div class="reorder-title">
+                    <div>
+                        <h2>USB-C Hub — HB-004</h2>
+                        <p style="color:#6b7280;margin-top:5px">Supplier: TechSource Ltd.</p>
+                    </div>
+
+                    <span class="badge badge-red">REORDER NOW</span>
+                </div>
+
+                <div class="stats" style="margin:18px 0 0;grid-template-columns:repeat(4,1fr)">
+
+                    <div>
+                        <small>Current Stock</small>
+                        <h3>8</h3>
+                    </div>
+
+                    <div>
+                        <small>Daily Consumption</small>
+                        <h3>5.2</h3>
+                    </div>
+
+                    <div>
+                        <small>Lead Time</small>
+                        <h3>5 days</h3>
+                    </div>
+
+                    <div>
+                        <small>Days Remaining</small>
+                        <h3 style="color:#dc2626">1.5</h3>
+                    </div>
+
+                </div>
+
+                <div class="formula">
+
+                    <strong>Recommendation Calculation</strong>
+
+                    <p style="margin-top:8px">
+                        Average Daily Consumption × Lead Time + Safety Stock
+                    </p>
+
+                    <p style="margin-top:6px">
+                        5.2 × 5 + 10 = <strong>36 units reorder point</strong>
+                    </p>
+
+                    <p style="margin-top:6px">
+                        Target Stock = 5.2 × (5 + 15) = <strong>104 units</strong>
+                    </p>
+
+                    <p style="margin-top:6px">
+                        Recommended Order = 104 − 8 =
+                        <strong style="color:#4f46e5">96 units</strong>
+                    </p>
+
+                </div>
+
+                <button class="btn btn-primary" style="margin-top:15px">
+                    Create Purchase for 96 Units
+                </button>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>All Reorder Recommendations</h2>
+                </div>
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Current</th>
+                        <th>Daily Usage</th>
+                        <th>Lead Time</th>
+                        <th>Reorder Point</th>
+                        <th>Recommended</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr>
+                        <td><strong>USB-C Hub</strong></td>
+                        <td>8</td>
+                        <td>5.2</td>
+                        <td>5 days</td>
+                        <td>36</td>
+                        <td><strong>96</strong></td>
+                        <td><span class="badge badge-red">Urgent</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Wireless Earbuds</strong></td>
+                        <td>12</td>
+                        <td>3.4</td>
+                        <td>7 days</td>
+                        <td>31</td>
+                        <td><strong>75</strong></td>
+                        <td><span class="badge badge-orange">Reorder</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>HDMI Cable</strong></td>
+                        <td>0</td>
+                        <td>2.8</td>
+                        <td>9 days</td>
+                        <td>35</td>
+                        <td><strong>70</strong></td>
+                        <td><span class="badge badge-red">Out of Stock</span></td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- REPORTS -->
+        <div id="reports" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Inventory Reports</h1>
+                    <p>Analyze stock movement, valuation and product performance.</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="window.print()">Export Report</button>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Stock Value</span>
+                        <div class="stat-icon purple">💎</div>
+                    </div>
+                    <h3>₹8.42L</h3>
+                    <p>Current inventory</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Stock In</span>
+                        <div class="stat-icon green-bg">↓</div>
+                    </div>
+                    <h3>4,280</h3>
+                    <p>Units this month</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Stock Out</span>
+                        <div class="stat-icon blue-bg">↑</div>
+                    </div>
+                    <h3>3,640</h3>
+                    <p>Units this month</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Stock Turnover</span>
+                        <div class="stat-icon purple">🔄</div>
+                    </div>
+                    <h3>4.8x</h3>
+                    <p>Current turnover rate</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Inventory Movement</h2>
+                </div>
+
+                <div class="chart">
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:40%"></div>
+                        <div class="bar secondary" style="height:25%"></div>
+                    </div>
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:55%"></div>
+                        <div class="bar secondary" style="height:35%"></div>
+                    </div>
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:75%"></div>
+                        <div class="bar secondary" style="height:50%"></div>
+                    </div>
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:65%"></div>
+                        <div class="bar secondary" style="height:45%"></div>
+                    </div>
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:90%"></div>
+                        <div class="bar secondary" style="height:55%"></div>
+                    </div>
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:100%"></div>
+                        <div class="bar secondary" style="height:65%"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVITY -->
+        <div id="activity" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Activity & Audit Log</h1>
+                    <p>Track important inventory actions and changes.</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Entity</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr>
+                        <td>Admin User</td>
+                        <td>Stock received</td>
+                        <td>Wireless Mouse × 50</td>
+                        <td>10 min ago</td>
+                        <td><span class="badge badge-green">Success</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Sales Staff</td>
+                        <td>Sale completed</td>
+                        <td>Mechanical Keyboard × 12</td>
+                        <td>25 min ago</td>
+                        <td><span class="badge badge-green">Success</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Inventory Manager</td>
+                        <td>Product updated</td>
+                        <td>USB-C Hub</td>
+                        <td>1 hour ago</td>
+                        <td><span class="badge badge-blue">Updated</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Admin User</td>
+                        <td>Stock adjustment</td>
+                        <td>HDMI Cable</td>
+                        <td>2 hours ago</td>
+                        <td><span class="badge badge-orange">Adjusted</span></td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADMIN -->
+        <div id="admin" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Admin Settings</h1>
+                    <p>Manage users, roles and system settings.</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h2 style="margin-bottom:20px">System Settings</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input value="SmartStock Enterprises">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <select>
+                            <option>INR — ₹</option>
+                            <option>USD — $</option>
+                            <option>EUR — €</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Default Safety Days</label>
+                        <input type="number" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Forecast Period</label>
+                        <select>
+                            <option>30 Days</option>
+                            <option>60 Days</option>
+                            <option>90 Days</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary" style="margin-top:20px">
+                    Save Settings
+                </button>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Users & Roles</h2>
+                    <button class="btn btn-primary">+ Add User</button>
+                </div>
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr>
+                        <td>Admin User</td>
+                        <td>admin@smartstock.com</td>
+                        <td>Administrator</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Rahul Kumar</td>
+                        <td>rahul@smartstock.com</td>
+                        <td>Inventory Manager</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Anjali S</td>
+                        <td>anjali@smartstock.com</td>
+                        <td>Sales Staff</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    z-index:500;
+    place-items:center;
+">
+
+    <div class="card" style="width:min(500px,90%);margin:0">
+
+        <div class="card-header">
+            <h2>Add New Product</h2>
+            <button onclick="closeProductForm()" style="font-size:20px;background:none">×</button>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Product Name</label>
+                <input id="newProductName" placeholder="Product name">
+            </div>
+
+            <div class="form-group">
+                <label>SKU</label>
+                <input id="newProductSKU" placeholder="SKU-001">
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select>
+                    <option>Electronics</option>
+                    <option>Accessories</option>
+                    <option>Computers</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Opening Stock</label>
+                <input type="number" placeholder="0">
+            </div>
+
+            <div class="form-group">
+                <label>Reorder Level</label>
+                <input type="number" placeholder="20">
+            </div>
+
+            <div class="form-group">
+                <label>Selling Price</label>
+                <input type="number" placeholder="₹">
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary" style="margin-top:20px;width:100%"
+                onclick="addProduct()">
+            Save Product
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* PAGE NAVIGATION */
+
+    function showPage(pageId, element) {
+
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+
+        const page = document.getElementById(pageId);
+
+        if(page) {
+            page.classList.add('active');
+        }
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        if(element) {
+            element.classList.add('active');
+        }
+
+        document.getElementById('sidebar').classList.remove('open');
+
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
+
+    /* MOBILE SIDEBAR */
+
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+
+
+    /* PRODUCT SEARCH */
+
+    function filterProducts() {
+
+        const input = document
+            .getElementById('productSearch')
+            .value
+            .toLowerCase();
+
+        const rows = document.querySelectorAll('#productTable tbody tr');
+
+        rows.forEach(row => {
+
+            const text = row.innerText.toLowerCase();
+
+            row.style.display =
+                text.includes(input) ? '' : 'none';
+
+        });
+
+    }
+
+
+    /* PRODUCT MODAL */
+
+    function openProductForm() {
+        document.getElementById('productModal').style.display = 'grid';
+    }
+
+    function closeProductForm() {
+        document.getElementById('productModal').style.display = 'none';
+    }
+
+
+    /* ADD PRODUCT DEMO */
+
+    function addProduct() {
+
+        const name = document.getElementById('newProductName').value;
+        const sku = document.getElementById('newProductSKU').value;
+
+        if(!name || !sku) {
+            alert('Please enter product name and SKU.');
+            return;
+        }
+
+        const table = document.querySelector('#productTable tbody');
+
+        const row = document.createElement('tr');
+
+        row.innerHTML = `
+            <td><strong>${name}</strong></td>
+            <td>${sku}</td>
+            <td>Electronics</td>
+            <td>0</td>
+            <td>20</td>
+            <td>Not Assigned</td>
+            <td>
+                <span class="badge badge-red">Out of Stock</span>
+            </td>
+        `;
+
+        table.appendChild(row);
+
+        document.getElementById('newProductName').value = '';
+        document.getElementById('newProductSKU').value = '';
+
+        closeProductForm();
+
+        alert('Product added successfully!');
+    }
+
+
+    /* CLOSE MODAL WHEN CLICKING OUTSIDE */
+
+    document.getElementById('productModal').addEventListener('click', function(e) {
+
+        if(e.target === this) {
+            closeProductForm();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
