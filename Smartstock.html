@@ -1,0 +1,2822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartStock | Inventory Management</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Inter, Arial, sans-serif;
+    }
+
+    :root {
+        --primary: #4f46e5;
+        --primary-dark: #3730a3;
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #172033;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --green: #16a34a;
+        --red: #dc2626;
+        --orange: #ea580c;
+        --blue: #2563eb;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 250px;
+        height: 100vh;
+        background: #111827;
+        color: white;
+        padding: 22px 15px;
+        z-index: 100;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 35px;
+        padding: 0 10px;
+    }
+
+    .logo-icon {
+        background: var(--primary);
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+    }
+
+    .menu-title {
+        color: #9ca3af;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 20px 10px 8px;
+    }
+
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        margin: 4px 0;
+        border-radius: 8px;
+        color: #d1d5db;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+        background: var(--primary);
+        color: white;
+    }
+
+    .nav-item span:first-child {
+        width: 22px;
+        text-align: center;
+    }
+
+    /* MAIN */
+    .main {
+        margin-left: 250px;
+        min-height: 100vh;
+    }
+
+    .topbar {
+        height: 72px;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+
+    .search {
+        width: 350px;
+        position: relative;
+    }
+
+    .search input {
+        width: 100%;
+        padding: 11px 15px 11px 40px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        outline: none;
+    }
+
+    .search span {
+        position: absolute;
+        left: 14px;
+        top: 10px;
+    }
+
+    .profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        background: #e0e7ff;
+        color: var(--primary);
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-weight: bold;
+    }
+
+    .content {
+        padding: 30px;
+    }
+
+    .page {
+        display: none;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+    }
+
+    .page-header p {
+        color: var(--muted);
+        margin-top: 5px;
+    }
+
+    /* BUTTONS */
+    button {
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn {
+        padding: 11px 17px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-dark);
+    }
+
+    .btn-light {
+        background: white;
+        border: 1px solid var(--border);
+        color: var(--text);
+    }
+
+    /* CARDS */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .stat-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .stat-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+    }
+
+    .purple { background: #ede9fe; }
+    .blue-bg { background: #dbeafe; }
+    .green-bg { background: #dcfce7; }
+    .red-bg { background: #fee2e2; }
+
+    .stat-card h3 {
+        margin-top: 15px;
+        font-size: 25px;
+    }
+
+    .stat-card p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .positive {
+        color: var(--green);
+    }
+
+    .negative {
+        color: var(--red);
+    }
+
+    /* DASHBOARD GRID */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .card-header h2 {
+        font-size: 17px;
+    }
+
+    /* TABLE */
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        text-align: left;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        text-transform: uppercase;
+    }
+
+    td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #f0f1f3;
+        font-size: 14px;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    .badge {
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .badge-green {
+        color: #166534;
+        background: #dcfce7;
+    }
+
+    .badge-red {
+        color: #991b1b;
+        background: #fee2e2;
+    }
+
+    .badge-orange {
+        color: #9a3412;
+        background: #ffedd5;
+    }
+
+    .badge-blue {
+        color: #1e40af;
+        background: #dbeafe;
+    }
+
+    /* ALERT */
+    .alert-item {
+        display: flex;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .alert-item:last-child {
+        border-bottom: none;
+    }
+
+    .alert-icon {
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+    }
+
+    .alert-content strong {
+        display: block;
+        font-size: 14px;
+    }
+
+    .alert-content small {
+        color: var(--muted);
+        display: block;
+        margin-top: 4px;
+    }
+
+    /* CHART */
+    .chart {
+        height: 230px;
+        display: flex;
+        align-items: flex-end;
+        gap: 18px;
+        padding: 20px 10px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .bar-wrapper {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 3px;
+    }
+
+    .bar {
+        width: 45%;
+        background: var(--primary);
+        border-radius: 5px 5px 0 0;
+        min-height: 8px;
+    }
+
+    .bar.secondary {
+        background: #c7d2fe;
+    }
+
+    .months {
+        display: flex;
+        justify-content: space-around;
+        color: var(--muted);
+        font-size: 11px;
+        padding-top: 8px;
+    }
+
+    /* FORMS */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: var(--primary);
+    }
+
+    /* REORDER */
+    .reorder-box {
+        background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+        border: 1px solid #c7d2fe;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 15px;
+    }
+
+    .reorder-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .formula {
+        background: white;
+        padding: 14px;
+        border-radius: 8px;
+        margin-top: 14px;
+        font-size: 13px;
+        color: #374151;
+    }
+
+    /* MOBILE */
+    .mobile-menu {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    @media(max-width: 1100px) {
+        .stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 750px) {
+        .sidebar {
+            transform: translateX(-100%);
+            transition: .3s;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .main {
+            margin-left: 0;
+        }
+
+        .mobile-menu {
+            display: block;
+        }
+
+        .topbar {
+            padding: 0 15px;
+        }
+
+        .search {
+            display: none;
+        }
+
+        .content {
+            padding: 18px;
+        }
+
+        .stats {
+            grid-template-columns: 1fr;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .page-header {
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .profile-info {
+            display: none;
+        }
+    }
+
+    /* LOGIN */
+    .login-screen {
+        min-height: 100vh; display: grid; place-items: center; padding: 24px;
+        background: radial-gradient(circle at top right, #312e81, #111827 58%, #080d18);
+    }
+    .login-card {
+        width: min(420px, 100%); background: #fff; border-radius: 18px;
+        padding: 38px; box-shadow: 0 24px 70px rgba(0,0,0,.3);
+    }
+    .login-brand { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
+    .login-brand .logo-icon { color:white; }
+    .login-card h1 { font-size:26px; margin-bottom:8px; }
+    .login-card .subtitle { color:var(--muted); margin-bottom:26px; font-size:14px; }
+    .login-card .form-group { margin-bottom:17px; }
+    .login-card .form-group input { width:100%; padding:13px; border:1px solid var(--border); border-radius:8px; }
+    .login-card .btn { width:100%; padding:13px; margin-top:8px; }
+    .login-error { color:var(--red); font-size:13px; min-height:18px; margin-top:12px; }
+    .login-hint { color:var(--muted); font-size:12px; margin-top:18px; text-align:center; }
+    .logout-btn { background:#fee2e2; color:#991b1b; padding:9px 12px; border-radius:8px; font-weight:600; }
+    #appShell[hidden], #loginScreen[hidden], #loginForm[hidden], #portalCard[hidden], [data-roles][hidden] { display:none !important; }
+    .portal-link {
+        display:flex; align-items:center; gap:14px; padding:14px; margin-bottom:12px;
+        border:1px solid var(--border); border-radius:10px; color:var(--text); text-decoration:none;
+    }
+    .portal-link:hover, .portal-link:focus-visible { border-color:var(--primary); background:#f5f7ff; }
+    .portal-link span:first-child { font-size:24px; }
+    .portal-link small { display:block; color:var(--muted); margin-top:3px; }
+    .back-link { display:block; text-align:center; margin-top:14px; font-size:13px; color:var(--primary); }
+
+
+    /* ===== LIQUID GLASS THEME ===== */
+    :root {
+        --glass: rgba(255,255,255,.48);
+        --glass-strong: rgba(255,255,255,.72);
+        --glass-edge: rgba(255,255,255,.75);
+        --glass-blur: blur(22px) saturate(180%);
+        --glass-shadow: 0 10px 34px rgba(49,46,129,.14), inset 0 1px 0 rgba(255,255,255,.9),
+                        inset 0 -1px 0 rgba(255,255,255,.35);
+        --muted: #475069;
+        --border: rgba(99,102,141,.2);
+    }
+    body {
+        min-height: 100vh;
+        background:
+            radial-gradient(circle at 12% 18%, #a5b4fc 0, transparent 38%),
+            radial-gradient(circle at 88% 12%, #f9a8d4 0, transparent 34%),
+            radial-gradient(circle at 78% 86%, #67e8f9 0, transparent 40%),
+            radial-gradient(circle at 18% 92%, #c4b5fd 0, transparent 36%),
+            #e9edfb;
+        background-attachment: fixed;
+    }
+    .login-screen { background: transparent; }
+
+    .login-card, .stat-card, .card, .sidebar, .topbar, .reorder-box {
+        background: linear-gradient(135deg, rgba(255,255,255,.68), rgba(255,255,255,.34));
+        border: 1px solid var(--glass-edge);
+        box-shadow: var(--glass-shadow);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+    }
+    .stat-card, .card, .reorder-box { border-radius: 22px; }
+    .login-card { border-radius: 30px; }
+    .stat-card { transition: transform .25s, box-shadow .25s; }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(49,46,129,.2), inset 0 1px 0 #fff; }
+
+    /* floating sidebar and top bar */
+    .sidebar { left: 12px; top: 12px; height: calc(100vh - 24px); border-radius: 26px; color: var(--text); overflow-y: auto; }
+    .main { margin-left: 262px; }
+    .topbar { top: 12px; margin: 12px 14px 0; border-radius: 22px; }
+    .menu-title { color: var(--muted); }
+    .nav-item { color: var(--text); border-radius: 14px; border: 1px solid transparent; }
+    .nav-item:hover { background: rgba(255,255,255,.65); color: var(--text); border-color: var(--glass-edge); }
+    .nav-item.active, .nav-item.active:hover {
+        background: linear-gradient(180deg, rgba(99,102,241,.95), rgba(79,70,229,.88));
+        color: #fff; border-color: rgba(255,255,255,.5);
+        box-shadow: 0 8px 20px rgba(79,70,229,.35), inset 0 1px 0 rgba(255,255,255,.5);
+    }
+
+    /* pill buttons with a glossy edge */
+    .btn, .logout-btn {
+        border-radius: 999px;
+        box-shadow: 0 6px 16px rgba(49,46,129,.18), inset 0 1px 0 rgba(255,255,255,.55);
+        transition: transform .15s, filter .15s;
+    }
+    .btn:hover, .logout-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn:active, .logout-btn:active { transform: scale(.98); }
+    .btn-light { background: var(--glass); border: 1px solid var(--glass-edge); }
+    .logout-btn { background: rgba(254,226,226,.8); }
+
+    .search input, .form-group input, .form-group select,
+    .login-card .form-group input, select.btn-light {
+        background-color: var(--glass-strong);
+        border: 1px solid rgba(99,102,141,.25) !important;
+        border-radius: 14px !important;
+        color: var(--text);
+    }
+    input:focus, select:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 4px rgba(79,70,229,.2); }
+
+    .formula, .portal-link {
+        background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 16px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .portal-link { transition: transform .2s, background .2s; }
+    .portal-link:hover, .portal-link:focus-visible { background: var(--glass-strong); transform: translateY(-2px); }
+    td, tr:last-child td { border-bottom-color: rgba(99,102,141,.14); }
+    tr:last-child td { border-bottom-color: transparent; }
+    .badge { display: inline-block; border: 1px solid rgba(255,255,255,.8); white-space: nowrap; }
+    .stat-icon, .alert-icon, .logo-icon, .avatar { border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+    .avatar { border-radius: 50%; }
+    .logo-icon { color: #fff; }
+
+    #productModal, #staffModal { background: rgba(30,27,75,.3) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    #productModal .card, #staffModal .card { background: rgba(255,255,255,.82); max-height: 92vh; overflow-y: auto; }
+
+    @media(max-width: 750px) {
+        .sidebar { transform: translateX(calc(-100% - 20px)); background: rgba(255,255,255,.9); }
+        .sidebar.open { transform: translateX(0); }
+        .main { margin-left: 0; }
+        .topbar { margin: 8px 8px 0; top: 8px; }
+    }
+    /* solid fallback where blur is unsupported or reduced transparency is requested */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .login-card, .stat-card, .card, .sidebar, .topbar, .reorder-box { background: rgba(255,255,255,.94); }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+        .login-card, .stat-card, .card, .sidebar, .topbar, .reorder-box { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media print {
+        body { background: #fff; }
+        .sidebar, .topbar { display: none; }
+        .main { margin: 0; }
+        .card, .stat-card { box-shadow: none; border: 1px solid #ddd; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
+
+
+    /* ===== HOVER ANIMATIONS (mouse devices, motion allowed) ===== */
+    @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .content .card, .reorder-box { transition: transform .3s ease, box-shadow .3s ease; }
+        .content .card:hover, .reorder-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 44px rgba(49,46,129,.2), inset 0 1px 0 #fff;
+        }
+        .stat-card:hover { transform: translateY(-7px) scale(1.02); }
+        .stat-icon, .alert-icon, .logo-icon, .avatar, .nav-item span:first-child, .portal-link > span:first-child {
+            display: inline-grid; place-items: center; transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+        }
+        .stat-card:hover .stat-icon, .alert-item:hover .alert-icon,
+        .portal-link:hover > span:first-child, .logo:hover .logo-icon { transform: scale(1.2) rotate(-8deg); }
+        .avatar:hover { transform: scale(1.1); }
+
+        .nav-item { transition: transform .25s, background .25s, border-color .25s; }
+        .nav-item:hover { transform: translateX(6px); }
+        .nav-item:hover span:first-child { transform: scale(1.25); }
+
+        .alert-item { transition: transform .25s; }
+        .alert-item:hover { transform: translateX(5px); }
+
+        tbody tr { transition: background .2s; }
+        tbody tr:hover { background: rgba(255,255,255,.7); }
+
+        .bar { transition: transform .25s ease, filter .25s; transform-origin: bottom; }
+        .bar:hover { transform: scaleY(1.05) scaleX(1.15); filter: brightness(1.1) saturate(1.3); }
+
+        .portal-link:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 26px rgba(49,46,129,.18); }
+
+        /* light sweeping across glass buttons */
+        .btn, .portal-link { position: relative; overflow: hidden; }
+        .btn::after, .portal-link::after {
+            content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent);
+            transform: skewX(-20deg); pointer-events: none;
+        }
+        .btn:hover::after, .portal-link:hover::after { left: 130%; transition: left .6s ease; }
+        .btn:hover { transform: translateY(-2px); }
+    }
+
+</style>
+</head>
+
+<body>
+
+
+<!-- LOGIN SCREEN: role chooser + one login page per role -->
+<section class="login-screen" id="loginScreen">
+
+  <div class="login-card" id="portalCard">
+    <div class="login-brand">
+      <div class="logo-icon">📦</div>
+      <strong style="font-size:23px">SmartStock</strong>
+    </div>
+    <h1>Choose your login</h1>
+    <p class="subtitle">Select your role to continue.</p>
+    <a class="portal-link" href="#manager"><span>📋</span><span><strong>Inventory Manager</strong><small>Stock, products, reorder and reports</small></span></a>
+    <a class="portal-link" href="#sales"><span>💰</span><span><strong>Sales Staff</strong><small>Record sales and check stock</small></span></a>
+    <a class="portal-link" href="#purchase"><span>🛒</span><span><strong>Purchase Staff</strong><small>Purchases, suppliers and reorder</small></span></a>
+    <a class="back-link" href="#admin-login">Administrator login</a>
+  </div>
+
+  <form class="login-card" id="loginForm" onsubmit="handleLogin(event)" hidden>
+    <div class="login-brand">
+      <div class="logo-icon" id="loginIcon">📦</div>
+      <strong style="font-size:23px">SmartStock</strong>
+    </div>
+    <h1 id="loginTitle">Sign in</h1>
+    <p class="subtitle" id="loginSubtitle"></p>
+    <div class="form-group">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" autocomplete="username" required>
+    </div>
+    <div class="form-group">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-primary" id="loginButton" type="submit">Sign in</button>
+    <p class="login-error" id="loginError" role="alert"></p>
+    <p class="login-hint" id="loginHint"></p>
+    <a class="back-link" href="#">← Choose a different role</a>
+  </form>
+
+</section>
+
+<div id="appShell" hidden>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">📦</div>
+        SmartStock
+    </div>
+
+    <div class="menu-title">Main</div>
+
+    <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard', this)">
+        <span>📊</span> Dashboard
+    </div>
+
+    <div class="nav-item" data-page="products" onclick="showPage('products', this)">
+        <span>📦</span> Products
+    </div>
+
+    <div class="nav-item" data-page="purchases" onclick="showPage('purchases', this)">
+        <span>🛒</span> Purchases
+    </div>
+
+    <div class="nav-item" data-page="sales" onclick="showPage('sales', this)">
+        <span>💰</span> Sales
+    </div>
+
+    <div class="nav-item" data-page="suppliers" onclick="showPage('suppliers', this)">
+        <span>🚚</span> Suppliers
+    </div>
+
+    <div class="menu-title">Inventory</div>
+
+    <div class="nav-item" data-page="reorder" onclick="showPage('reorder', this)">
+        <span>⚠️</span> Alerts & Reorder
+    </div>
+
+    <div class="nav-item" data-page="reports" onclick="showPage('reports', this)">
+        <span>📈</span> Reports
+    </div>
+
+    <div class="nav-item" data-page="activity" onclick="showPage('activity', this)">
+        <span>📝</span> Activity Log
+    </div>
+
+    <div class="menu-title">System</div>
+
+    <div class="nav-item" data-page="admin" onclick="showPage('admin', this)">
+        <span>⚙️</span> Admin
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+<main class="main">
+
+    <header class="topbar">
+
+        <div class="mobile-menu" onclick="toggleSidebar()">☰</div>
+
+        <div class="search">
+            <span>🔎</span>
+            <input id="globalSearch" type="search" aria-label="Search products and suppliers"
+                   placeholder="Search products, suppliers..." oninput="searchInventory()">
+        </div>
+
+        <div class="profile">
+            <div>
+                <strong id="profileName"></strong>
+                <small id="profileRole" style="display:block;color:#6b7280"></small>
+            </div>
+            <div class="avatar" id="profileAvatar"></div>
+            <button class="logout-btn" onclick="logout()">Log out</button>
+        </div>
+
+    </header>
+
+
+    <section class="content">
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="page active">
+
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your inventory overview.</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="focusPurchaseForm()">
+                    + New Purchase
+                </button>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Stock Value</span>
+                        <div class="stat-icon purple">💎</div>
+                    </div>
+                    <h3>₹8,42,500</h3>
+                    <p class="positive">↑ 8.2% from last month</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Products</span>
+                        <div class="stat-icon blue-bg">📦</div>
+                    </div>
+                    <h3>1,248</h3>
+                    <p>42 categories</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Low Stock</span>
+                        <div class="stat-icon red-bg">⚠️</div>
+                    </div>
+                    <h3>18</h3>
+                    <p class="negative">7 need immediate reorder</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Sales This Month</span>
+                        <div class="stat-icon green-bg">💰</div>
+                    </div>
+                    <h3>₹3,68,240</h3>
+                    <p class="positive">↑ 12.5% from last month</p>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Sales & Purchase Overview</h2>
+                            <select class="btn-light" style="padding:7px;border:1px solid #ddd;border-radius:6px">
+                                <option>Last 6 Months</option>
+                                <option>This Year</option>
+                            </select>
+                        </div>
+
+                        <div class="chart">
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:55%"></div>
+                                <div class="bar secondary" style="height:35%"></div>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:70%"></div>
+                                <div class="bar secondary" style="height:45%"></div>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:60%"></div>
+                                <div class="bar secondary" style="height:50%"></div>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:85%"></div>
+                                <div class="bar secondary" style="height:60%"></div>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:75%"></div>
+                                <div class="bar secondary" style="height:48%"></div>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar" style="height:95%"></div>
+                                <div class="bar secondary" style="height:65%"></div>
+                            </div>
+                        </div>
+
+                        <div class="months">
+                            <span>May</span>
+                            <span>Jun</span>
+                            <span>Jul</span>
+                            <span>Aug</span>
+                            <span>Sep</span>
+                            <span>Oct</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h2>Top Selling Products</h2>
+                            <button class="btn btn-light" onclick="showPage('products')">
+                                View All
+                            </button>
+                        </div>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>SKU</th>
+                                    <th>Sold</th>
+                                    <th>Revenue</th>
+                                    <th>Status</th>
+                                </tr>
+                                </thead>
+
+                                <tbody>
+
+                                <tr>
+                                    <td><strong>Wireless Mouse</strong></td>
+                                    <td>WM-001</td>
+                                    <td>248</td>
+                                    <td>₹74,400</td>
+                                    <td><span class="badge badge-green">In Stock</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Mechanical Keyboard</strong></td>
+                                    <td>KB-002</td>
+                                    <td>186</td>
+                                    <td>₹2,23,200</td>
+                                    <td><span class="badge badge-green">In Stock</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>USB-C Hub</strong></td>
+                                    <td>HB-004</td>
+                                    <td>154</td>
+                                    <td>₹92,400</td>
+                                    <td><span class="badge badge-orange">Low Stock</span></td>
+                                </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ALERTS -->
+                <div>
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h2>Inventory Alerts</h2>
+                            <span class="badge badge-red">7 Critical</span>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon red-bg">🚨</div>
+                            <div class="alert-content">
+                                <strong>USB-C Hub</strong>
+                                <small>Only 8 units left • Reorder 50</small>
+                            </div>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon" style="background:#ffedd5">⚠️</div>
+                            <div class="alert-content">
+                                <strong>Wireless Earbuds</strong>
+                                <small>12 units left • Reorder 40</small>
+                            </div>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon red-bg">🚨</div>
+                            <div class="alert-content">
+                                <strong>HDMI Cable</strong>
+                                <small>0 units • Out of stock</small>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-light" style="width:100%;margin-top:15px"
+                                onclick="showPage('reorder')">
+                            View All Alerts
+                        </button>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h2>Recent Activity</h2>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon green-bg">↓</div>
+                            <div class="alert-content">
+                                <strong>Purchase received</strong>
+                                <small>50 Wireless Mouse • 10 min ago</small>
+                            </div>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon blue-bg">↑</div>
+                            <div class="alert-content">
+                                <strong>Sale completed</strong>
+                                <small>12 Mechanical Keyboard • 25 min ago</small>
+                            </div>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-icon purple">✏️</div>
+                            <div class="alert-content">
+                                <strong>Product updated</strong>
+                                <small>USB-C Hub • 1 hour ago</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+        <div id="products" class="page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Products / SKU</h1>
+                    <p>Manage your inventory products and stock levels.</p>
+                </div>
+                <button class="btn btn-primary" data-roles="admin manager" onclick="openProductForm()">+ Add Product</button>
+            </div>
+
+            <div class="card">
+
+                <div class="form-grid" style="margin-bottom:20px">
+
+                    <div class="form-group">
+                        <label>Search</label>
+                        <input id="productSearch" onkeyup="filterProducts()" placeholder="Search SKU or product...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="categoryFilter" onchange="filterProducts()">
+                            <option>All Categories</option>
+                            <option>Electronics</option>
+                            <option>Accessories</option>
+                            <option>Computers</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table id="productTable">
+
+                        <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Reorder Level</th>
+                            <th>Supplier</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr>
+                            <td><strong>Wireless Mouse</strong></td>
+                            <td>WM-001</td>
+                            <td>Accessories</td>
+                            <td>124</td>
+                            <td>30</td>
+                            <td>TechSource Ltd.</td>
+                            <td><span class="badge badge-green">Healthy</span></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Mechanical Keyboard</strong></td>
+                            <td>KB-002</td>
+                            <td>Accessories</td>
+                            <td>86</td>
+                            <td>25</td>
+                            <td>KeyPro Supplies</td>
+                            <td><span class="badge badge-green">Healthy</span></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>USB-C Hub</strong></td>
+                            <td>HB-004</td>
+                            <td>Electronics</td>
+                            <td>8</td>
+                            <td>25</td>
+                            <td>TechSource Ltd.</td>
+                            <td><span class="badge badge-orange">Low Stock</span></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>HDMI Cable</strong></td>
+                            <td>HD-008</td>
+                            <td>Electronics</td>
+                            <td>0</td>
+                            <td>20</td>
+                            <td>CableWorld</td>
+                            <td><span class="badge badge-red">Out of Stock</span></td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PURCHASES -->
+        <div id="purchases" class="page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Purchases / Stock In</h1>
+                    <p>Receive inventory from suppliers.</p>
+                </div>
+                <button class="btn btn-primary" onclick="focusPurchaseForm()">+ New Purchase</button>
+            </div>
+
+            <div class="card">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Supplier</label>
+                        <select id="purchaseSupplier">
+                            <option value="">Select Supplier</option>
+                            <option>TechSource Ltd.</option>
+                            <option>KeyPro Supplies</option>
+                            <option>CableWorld</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Purchase Reference</label>
+                        <input id="purchaseReference" placeholder="PO-2026-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product</label>
+                        <select id="purchaseProduct">
+                            <option value="">Select Product</option>
+                            <option>Wireless Mouse</option>
+                            <option>Mechanical Keyboard</option>
+                            <option>USB-C Hub</option>
+                            <option>HDMI Cable</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input id="purchaseQuantity" type="number" min="1" placeholder="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Unit Cost</label>
+                        <input id="purchaseUnitCost" type="number" min="0" step="0.01" placeholder="₹">
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary" style="margin-top:20px" onclick="recordPurchase()">
+                    Record Purchase
+                </button>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Recent Purchases</h2>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Supplier</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="purchaseTableBody">
+                        <tr>
+                            <td>PO-2026-018</td>
+                            <td>TechSource Ltd.</td>
+                            <td>03 Oct 2026</td>
+                            <td>50</td>
+                            <td>₹18,500</td>
+                            <td><span class="badge badge-green">Received</span></td>
+                        </tr>
+                        <tr>
+                            <td>PO-2026-017</td>
+                            <td>KeyPro Supplies</td>
+                            <td>01 Oct 2026</td>
+                            <td>80</td>
+                            <td>₹62,000</td>
+                            <td><span class="badge badge-green">Received</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SALES -->
+        <div id="sales" class="page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Sales / Stock Out</h1>
+                    <p>Record outgoing inventory.</p>
+                </div>
+                <button class="btn btn-primary" onclick="focusSaleForm()">+ New Sale</button>
+            </div>
+
+            <div class="card">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Customer</label>
+                        <input id="saleCustomer" placeholder="Customer name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sales Reference</label>
+                        <input id="saleReference" placeholder="INV-2026-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product</label>
+                        <select id="saleProduct">
+                            <option value="">Select Product</option>
+                            <option value="Wireless Mouse">Wireless Mouse — 124 available</option>
+                            <option value="Mechanical Keyboard">Mechanical Keyboard — 86 available</option>
+                            <option value="USB-C Hub">USB-C Hub — 8 available</option>
+                            <option value="HDMI Cable">HDMI Cable — 0 available</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input id="saleQuantity" type="number" min="1" placeholder="10">
+                    </div>
+
+                </div>
+
+                <div style="margin-top:15px;padding:12px;background:#fef2f2;color:#991b1b;border-radius:8px;font-size:13px">
+                    ⚠️ The system prevents sales when requested quantity exceeds available stock.
+                </div>
+
+                <button class="btn btn-primary" style="margin-top:20px" onclick="completeSale()">
+                    Complete Sale
+                </button>
+
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Recent Sales</h2>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+                        <tbody id="salesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- SUPPLIERS -->
+        <div id="suppliers" class="page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Suppliers</h1>
+                    <p>Manage supplier information and lead times.</p>
+                </div>
+                <button class="btn btn-primary" onclick="addSupplier()">+ Add Supplier</button>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Suppliers</span>
+                        <div class="stat-icon blue-bg">🚚</div>
+                    </div>
+                    <h3 id="supplierCount">36</h3>
+                    <p>Active suppliers</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Average Lead Time</span>
+                        <div class="stat-icon purple">⏱️</div>
+                    </div>
+                    <h3>6.4 Days</h3>
+                    <p>Across all suppliers</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Supplier</th>
+                        <th>Contact</th>
+                        <th>Lead Time</th>
+                        <th>Products</th>
+                        <th>Performance</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="supplierTableBody">
+
+                    <tr>
+                        <td><strong>TechSource Ltd.</strong></td>
+                        <td>+91 98765 43210</td>
+                        <td>5 days</td>
+                        <td>42</td>
+                        <td><span class="badge badge-green">Excellent</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>KeyPro Supplies</strong></td>
+                        <td>+91 98470 12345</td>
+                        <td>7 days</td>
+                        <td>28</td>
+                        <td><span class="badge badge-green">Good</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>CableWorld</strong></td>
+                        <td>+91 99887 66554</td>
+                        <td>9 days</td>
+                        <td>35</td>
+                        <td><span class="badge badge-orange">Average</span></td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- REORDER -->
+        <div id="reorder" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Alerts & Reorder Recommendations</h1>
+                    <p>Intelligent recommendations based on consumption and supplier lead time.</p>
+                </div>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Reorder Required</span>
+                        <div class="stat-icon red-bg">🚨</div>
+                    </div>
+                    <h3>7</h3>
+                    <p>Immediate action required</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Low Stock</span>
+                        <div class="stat-icon purple">⚠️</div>
+                    </div>
+                    <h3>18</h3>
+                    <p>Below reorder level</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Out of Stock</span>
+                        <div class="stat-icon red-bg">📭</div>
+                    </div>
+                    <h3>0</h3>
+                    <p>Need immediate purchase</p>
+                </div>
+
+            </div>
+
+
+            <div class="reorder-box">
+
+                <div class="reorder-title">
+                    <div>
+                        <h2>USB-C Hub — HB-004</h2>
+                        <p style="color:#6b7280;margin-top:5px">Supplier: TechSource Ltd.</p>
+                    </div>
+
+                    <span class="badge badge-red">REORDER NOW</span>
+                </div>
+
+                <div class="stats" style="margin:18px 0 0;grid-template-columns:repeat(4,1fr)">
+
+                    <div>
+                        <small>Current Stock</small>
+                        <h3>8</h3>
+                    </div>
+
+                    <div>
+                        <small>Daily Consumption</small>
+                        <h3>5.2</h3>
+                    </div>
+
+                    <div>
+                        <small>Lead Time</small>
+                        <h3>5 days</h3>
+                    </div>
+
+                    <div>
+                        <small>Days Remaining</small>
+                        <h3 style="color:#dc2626">1.5</h3>
+                    </div>
+
+                </div>
+
+                <div class="formula">
+
+                    <strong>Recommendation Calculation</strong>
+
+                    <p style="margin-top:8px">
+                        Average Daily Consumption × Lead Time + Safety Stock
+                    </p>
+
+                    <p style="margin-top:6px">
+                        5.2 × 5 + 10 = <strong>36 units reorder point</strong>
+                    </p>
+
+                    <p style="margin-top:6px">
+                        Target Stock = 5.2 × (5 + 15) = <strong>104 units</strong>
+                    </p>
+
+                    <p style="margin-top:6px">
+                        Recommended Order = 104 − 8 =
+                        <strong style="color:#4f46e5">96 units</strong>
+                    </p>
+
+                </div>
+
+                <button class="btn btn-primary" style="margin-top:15px" onclick="createPurchaseForRecommendation()">
+                    Create Purchase for 96 Units
+                </button>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>All Reorder Recommendations</h2>
+                </div>
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Current</th>
+                        <th>Daily Usage</th>
+                        <th>Lead Time</th>
+                        <th>Reorder Point</th>
+                        <th>Recommended</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr>
+                        <td><strong>USB-C Hub</strong></td>
+                        <td>8</td>
+                        <td>5.2</td>
+                        <td>5 days</td>
+                        <td>36</td>
+                        <td><strong>96</strong></td>
+                        <td><span class="badge badge-red">Urgent</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Wireless Earbuds</strong></td>
+                        <td>12</td>
+                        <td>3.4</td>
+                        <td>7 days</td>
+                        <td>31</td>
+                        <td><strong>75</strong></td>
+                        <td><span class="badge badge-orange">Reorder</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>HDMI Cable</strong></td>
+                        <td>0</td>
+                        <td>2.8</td>
+                        <td>9 days</td>
+                        <td>35</td>
+                        <td><strong>70</strong></td>
+                        <td><span class="badge badge-red">Out of Stock</span></td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- REPORTS -->
+        <div id="reports" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Inventory Reports</h1>
+                    <p>Analyze stock movement, valuation and product performance.</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="window.print()">Export Report</button>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Stock Value</span>
+                        <div class="stat-icon purple">💎</div>
+                    </div>
+                    <h3>₹8.42L</h3>
+                    <p>Current inventory</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Stock In</span>
+                        <div class="stat-icon green-bg">↓</div>
+                    </div>
+                    <h3>4,280</h3>
+                    <p>Units this month</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Stock Out</span>
+                        <div class="stat-icon blue-bg">↑</div>
+                    </div>
+                    <h3>3,640</h3>
+                    <p>Units this month</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Stock Turnover</span>
+                        <div class="stat-icon purple">🔄</div>
+                    </div>
+                    <h3>4.8x</h3>
+                    <p>Current turnover rate</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Inventory Movement</h2>
+                </div>
+
+                <div class="chart">
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:40%"></div>
+                        <div class="bar secondary" style="height:25%"></div>
+                    </div>
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:55%"></div>
+                        <div class="bar secondary" style="height:35%"></div>
+                    </div>
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:75%"></div>
+                        <div class="bar secondary" style="height:50%"></div>
+                    </div>
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:65%"></div>
+                        <div class="bar secondary" style="height:45%"></div>
+                    </div>
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:90%"></div>
+                        <div class="bar secondary" style="height:55%"></div>
+                    </div>
+
+                    <div class="bar-wrapper">
+                        <div class="bar" style="height:100%"></div>
+                        <div class="bar secondary" style="height:65%"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVITY -->
+        <div id="activity" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Activity & Audit Log</h1>
+                    <p>Track important inventory actions and changes.</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Entity</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="activityTableBody">
+
+                    <tr>
+                        <td>Admin User</td>
+                        <td>Stock received</td>
+                        <td>Wireless Mouse × 50</td>
+                        <td>10 min ago</td>
+                        <td><span class="badge badge-green">Success</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Sales Staff</td>
+                        <td>Sale completed</td>
+                        <td>Mechanical Keyboard × 12</td>
+                        <td>25 min ago</td>
+                        <td><span class="badge badge-green">Success</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Inventory Manager</td>
+                        <td>Product updated</td>
+                        <td>USB-C Hub</td>
+                        <td>1 hour ago</td>
+                        <td><span class="badge badge-blue">Updated</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Admin User</td>
+                        <td>Stock adjustment</td>
+                        <td>HDMI Cable</td>
+                        <td>2 hours ago</td>
+                        <td><span class="badge badge-orange">Adjusted</span></td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADMIN -->
+        <div id="admin" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Admin Settings</h1>
+                    <p>Manage users, roles and system settings.</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h2 style="margin-bottom:20px">System Settings</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input id="companyName" value="SmartStock Enterprises">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <select id="currencySetting">
+                            <option>INR — ₹</option>
+                            <option>USD — $</option>
+                            <option>EUR — €</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Default Safety Days</label>
+                        <input id="safetyDays" type="number" min="0" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Forecast Period</label>
+                        <select id="forecastPeriod">
+                            <option>30 Days</option>
+                            <option>60 Days</option>
+                            <option>90 Days</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary" style="margin-top:20px" onclick="saveSettings()">
+                    Save Settings
+                </button>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Users & Roles</h2>
+                    <button class="btn btn-primary" onclick="addUser()">+ Add User</button>
+                </div>
+
+                <div class="table-wrapper"><table>
+
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody">
+
+                    <tr data-role-key="admin">
+                        <td>Admin User</td>
+                        <td>admin@smartstock.com</td>
+                        <td>Administrator</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                        <td><button type="button" class="btn btn-light" onclick="openStaffForm('admin')">Change person</button></td>
+                    </tr>
+
+                    <tr data-role-key="manager">
+                        <td>Rahul Kumar</td>
+                        <td>rahul@smartstock.com</td>
+                        <td>Inventory Manager</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                        <td><button type="button" class="btn btn-light" onclick="openStaffForm('manager')">Change person</button></td>
+                    </tr>
+
+                    <tr data-role-key="sales">
+                        <td>Anjali S</td>
+                        <td>anjali@smartstock.com</td>
+                        <td>Sales Staff</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                        <td><button type="button" class="btn btn-light" onclick="openStaffForm('sales')">Change person</button></td>
+                    </tr>
+
+                    <tr data-role-key="purchase">
+                        <td>Vikram N</td>
+                        <td>vikram@smartstock.com</td>
+                        <td>Purchase Staff</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                        <td><button type="button" class="btn btn-light" onclick="openStaffForm('purchase')">Change person</button></td>
+                    </tr>
+
+                    </tbody>
+
+                </table></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    z-index:500;
+    place-items:center;
+">
+
+    <div class="card" style="width:min(500px,90%);margin:0">
+
+        <div class="card-header">
+            <h2>Add New Product</h2>
+            <button onclick="closeProductForm()" style="font-size:20px;background:none">×</button>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Product Name</label>
+                <input id="newProductName" placeholder="Product name">
+            </div>
+
+            <div class="form-group">
+                <label>SKU</label>
+                <input id="newProductSKU" placeholder="SKU-001">
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="newProductCategory">
+                    <option>Electronics</option>
+                    <option>Accessories</option>
+                    <option>Computers</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Opening Stock</label>
+                <input id="newProductStock" type="number" min="0" step="1" placeholder="0">
+            </div>
+
+            <div class="form-group">
+                <label>Reorder Level</label>
+                <input id="newProductReorderLevel" type="number" min="0" step="1" placeholder="20">
+            </div>
+
+            <div class="form-group">
+                <label>Selling Price</label>
+                <input type="number" placeholder="₹">
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary" style="margin-top:20px;width:100%"
+                onclick="addProduct()">
+            Save Product
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- CHANGE PERSON MODAL -->
+<div id="staffModal" role="dialog" aria-modal="true" aria-labelledby="staffModalTitle"
+     style="display:none;position:fixed;inset:0;z-index:500;place-items:center">
+
+    <form class="card" style="width:min(500px,90%);margin:0" onsubmit="saveStaff(event)" novalidate>
+
+        <div class="card-header">
+            <h2 id="staffModalTitle">Change person</h2>
+            <button type="button" aria-label="Close" onclick="closeStaffForm()" style="font-size:20px;background:none">×</button>
+        </div>
+
+        <p id="staffCurrent" style="color:var(--muted);font-size:13px;margin-bottom:16px"></p>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="staffName">New person's name</label>
+                <input id="staffName" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="staffEmail">Login email</label>
+                <input id="staffEmail" type="email" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="staffPassword">New password</label>
+                <input id="staffPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+            </div>
+            <div class="form-group">
+                <label for="staffConfirm">Confirm password</label>
+                <input id="staffConfirm" type="password" autocomplete="new-password">
+            </div>
+        </div>
+
+        <p class="login-error" id="staffError" role="alert"></p>
+
+        <button class="btn btn-primary" type="submit" style="margin-top:8px;width:100%">Save New Person</button>
+
+    </form>
+
+</div>
+
+
+</div><!-- end appShell -->
+
+<script>
+
+    /* DEMO LOGIN - client-side only; use a backend for real authentication */
+    const ROLES = {
+        manager: {
+            title: 'Inventory Manager', hash: '#manager', icon: '📋', color: '#4f46e5',
+            subtitle: 'Sign in to manage stock, products and reports.',
+            name: 'Rahul Kumar', email: 'rahul@smartstock.com', password: 'manager123',
+            pages: ['dashboard', 'products', 'purchases', 'sales', 'suppliers', 'reorder', 'reports', 'activity']
+        },
+        sales: {
+            title: 'Sales Staff', hash: '#sales', icon: '💰', color: '#15803d',
+            subtitle: 'Sign in to record sales and check stock.',
+            name: 'Anjali S', email: 'anjali@smartstock.com', password: 'sales123',
+            pages: ['sales', 'products']
+        },
+        purchase: {
+            title: 'Purchase Staff', hash: '#purchase', icon: '🛒', color: '#c2410c',
+            subtitle: 'Sign in to receive stock and manage suppliers.',
+            name: 'Vikram N', email: 'vikram@smartstock.com', password: 'purchase123',
+            pages: ['purchases', 'suppliers', 'products', 'reorder']
+        },
+        admin: {
+            title: 'Administrator', hash: '#admin-login', icon: '⚙️', color: '#334155',
+            subtitle: 'Sign in with full system access.',
+            name: 'Admin User', email: 'admin@smartstock.com', password: 'admin123',
+            pages: ['dashboard', 'products', 'purchases', 'sales', 'suppliers', 'reorder', 'reports', 'activity', 'admin']
+        }
+    };
+
+    let currentRole = null;
+
+    /* STAFF CHANGES - saved in this browser so they survive a reload */
+    const STAFF_KEY = 'smartStockStaff';
+    let editingRole = null;
+
+    function readStaff() {
+        try {
+            return JSON.parse(localStorage.getItem(STAFF_KEY)) || {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function applySavedStaff() {
+        Object.entries(readStaff()).forEach(([key, person]) => {
+            if(Object.hasOwn(ROLES, key) && person && person.name && person.email && person.password) {
+                Object.assign(ROLES[key], {
+                    name: person.name, email: person.email, password: person.password, changed: true
+                });
+                renderStaffRow(key);
+            }
+        });
+    }
+
+    function renderStaffRow(key) {
+        const row = document.querySelector(`#usersTableBody tr[data-role-key="${key}"]`);
+        row.cells[0].textContent = ROLES[key].name;
+        row.cells[1].textContent = ROLES[key].email;
+    }
+
+    /* identifies who is signed in, so a replaced person cannot keep a session */
+    function sessionStamp(key) {
+        return JSON.stringify([ROLES[key].name, ROLES[key].email, ROLES[key].password]);
+    }
+
+    function openStaffForm(key) {
+        if(currentRole !== 'admin') {
+            return;
+        }
+        editingRole = key;
+        const role = ROLES[key];
+        document.querySelector('#staffModal form').reset();
+        document.getElementById('staffError').textContent = '';
+        document.getElementById('staffModalTitle').textContent = `Change ${role.title}`;
+        document.getElementById('staffCurrent').textContent =
+            `Current: ${role.name} (${role.email}). Their old password will stop working.`;
+        document.getElementById('staffModal').style.display = 'grid';
+        document.getElementById('staffName').focus();
+    }
+
+    function closeStaffForm() {
+        editingRole = null;
+        document.querySelector('#staffModal form').reset();
+        document.getElementById('staffModal').style.display = 'none';
+    }
+
+    function saveStaff(event) {
+        event.preventDefault();
+        const key = editingRole;
+        if(currentRole !== 'admin' || !key) {
+            return;
+        }
+        const role = ROLES[key];
+        const name = document.getElementById('staffName').value.trim().replace(/\s+/g, ' ');
+        const email = document.getElementById('staffEmail').value.trim().toLowerCase();
+        const password = document.getElementById('staffPassword').value;
+        const confirmation = document.getElementById('staffConfirm').value;
+        const emailTaken = Array.from(document.querySelectorAll('#usersTableBody tr')).some(row =>
+            row.dataset.roleKey !== key && row.cells[1].textContent.trim().toLowerCase() === email
+        );
+
+        let error = '';
+        if(!name) {
+            error = "Enter the new person's name.";
+        } else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            error = 'Enter a valid email address.';
+        } else if(emailTaken) {
+            error = 'Another user already has that email address.';
+        } else if(password.length < 8) {
+            error = 'The password must be at least 8 characters.';
+        } else if(password === role.password) {
+            error = 'Choose a password different from the current one.';
+        } else if(password !== confirmation) {
+            error = 'The two passwords do not match.';
+        }
+        if(error) {
+            document.getElementById('staffError').textContent = error;
+            return;
+        }
+
+        const previousName = role.name;
+        Object.assign(role, { name, email, password, changed: true });
+
+        let saved = true;
+        try {
+            localStorage.setItem(STAFF_KEY, JSON.stringify({ ...readStaff(), [key]: { name, email, password } }));
+        } catch (storageError) {
+            saved = false;
+        }
+
+        renderStaffRow(key);
+        logStaffChange(`${previousName} → ${name} (${role.title})`);
+        if(key === currentRole) {
+            sessionStorage.setItem('smartStockSession', sessionStamp(key));
+            showProfile(key);
+        }
+        closeStaffForm();
+        alert(saved ? `${role.title} is now ${name}.`
+            : `${role.title} is now ${name}, but this browser could not save it. It will be lost on reload.`);
+    }
+
+    function logStaffChange(detail) {
+        const row = document.createElement('tr');
+        [ROLES[currentRole].name, 'Person changed', detail, new Date().toLocaleString('en-IN')].forEach(value => {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+        const statusCell = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = 'badge badge-blue';
+        badge.textContent = 'Updated';
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+        document.getElementById('activityTableBody').prepend(row);
+    }
+
+    function showProfile(key) {
+        const role = ROLES[key];
+        document.getElementById('profileName').textContent = role.name;
+        document.getElementById('profileRole').textContent = role.title;
+        document.getElementById('profileAvatar').textContent =
+            role.name.split(' ').filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+    }
+
+    /* if the person is replaced from another tab, sign the old one out */
+    window.addEventListener('storage', event => {
+        if(event.key !== STAFF_KEY) {
+            return;
+        }
+        applySavedStaff();
+        if(currentRole && sessionStorage.getItem('smartStockSession') !== sessionStamp(currentRole)) {
+            logout();
+        }
+    });
+
+    function roleFromHash() {
+        return Object.keys(ROLES).find(key => ROLES[key].hash === location.hash) || null;
+    }
+
+    function renderLoginPage() {
+        if(currentRole) {
+            return;
+        }
+        const key = roleFromHash();
+        const form = document.getElementById('loginForm');
+        document.getElementById('portalCard').hidden = Boolean(key);
+        form.hidden = !key;
+        form.reset();
+        document.getElementById('loginError').textContent = '';
+        document.title = 'SmartStock | Inventory Management';
+
+        if(!key) {
+            return;
+        }
+        const role = ROLES[key];
+        document.title = `SmartStock | ${role.title} Login`;
+        document.getElementById('loginIcon').textContent = role.icon;
+        document.getElementById('loginIcon').style.background = role.color;
+        document.getElementById('loginButton').style.background = role.color;
+        document.getElementById('loginTitle').textContent = `${role.title} Login`;
+        document.getElementById('loginSubtitle').textContent = role.subtitle;
+        // Never display a real person's password; the hint is only for the built-in demo accounts
+        document.getElementById('loginEmail').placeholder = role.changed ? 'Enter your email' : role.email;
+        document.getElementById('loginHint').textContent =
+            role.changed ? '' : `Demo login: ${role.email} / ${role.password}`;
+    }
+
+    function showAuthenticatedApp(key) {
+        currentRole = key;
+        const role = ROLES[key];
+
+        showProfile(key);
+
+        // Show only the menu items and buttons this role may use
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.style.display = role.pages.includes(item.dataset.page) ? '' : 'none';
+        });
+        document.querySelectorAll('.menu-title').forEach(title => {
+            let item = title.nextElementSibling;
+            let visible = false;
+            while(item && item.classList.contains('nav-item')) {
+                visible = visible || item.style.display !== 'none';
+                item = item.nextElementSibling;
+            }
+            title.style.display = visible ? '' : 'none';
+        });
+        document.querySelectorAll('[data-roles]').forEach(element => {
+            element.hidden = !element.dataset.roles.split(' ').includes(key);
+        });
+
+        document.getElementById('loginScreen').hidden = true;
+        document.getElementById('appShell').hidden = false;
+        document.title = `SmartStock | ${role.title}`;
+        showPage(role.pages[0]);
+    }
+
+    function handleLogin(event) {
+        event.preventDefault();
+        const key = roleFromHash();
+        if(!key) {
+            return;
+        }
+        const role = ROLES[key];
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        const password = document.getElementById('loginPassword').value;
+
+        if(email === role.email && password === role.password) {
+            sessionStorage.setItem('smartStockRole', key);
+            sessionStorage.setItem('smartStockSession', sessionStamp(key));
+            document.getElementById('loginForm').reset();
+            showAuthenticatedApp(key);
+        } else {
+            document.getElementById('loginError').textContent =
+                `Incorrect email or password for the ${role.title} login.`;
+        }
+    }
+
+    function logout() {
+        sessionStorage.removeItem('smartStockRole');
+        sessionStorage.removeItem('smartStockSession');
+        closeStaffForm();
+
+        // Clear half-filled forms and searches so the next user starts clean
+        document.querySelectorAll('#appShell .content input:not(#companyName):not(#safetyDays), #globalSearch, #productModal input')
+            .forEach(input => input.value = '');
+        ['purchaseSupplier', 'purchaseProduct', 'saleProduct', 'categoryFilter']
+            .forEach(id => document.getElementById(id).selectedIndex = 0);
+        searchInventory();
+        closeProductForm();
+        document.getElementById('sidebar').classList.remove('open');
+
+        currentRole = null;
+        document.getElementById('appShell').hidden = true;
+        document.getElementById('loginScreen').hidden = false;
+        renderLoginPage();
+    }
+
+    window.addEventListener('hashchange', renderLoginPage);
+
+
+    /* PAGE NAVIGATION */
+
+    function canAccess(pageId) {
+        return Boolean(currentRole) && ROLES[currentRole].pages.includes(pageId);
+    }
+
+    function showPage(pageId, element) {
+
+        if(!canAccess(pageId)) {
+            return;
+        }
+
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+
+        const page = document.getElementById(pageId);
+
+        if(page) {
+            page.classList.add('active');
+        }
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        const activeItem = element || document.querySelector(`.nav-item[data-page="${pageId}"]`);
+        if(activeItem) {
+            activeItem.classList.add('active');
+        }
+
+        document.getElementById('sidebar').classList.remove('open');
+
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
+
+    /* MOBILE SIDEBAR */
+
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+
+
+    /* PRODUCT SEARCH */
+
+    function filterProducts() {
+
+        const input = document
+            .getElementById('productSearch')
+            .value
+            .trim()
+            .toLowerCase();
+        const globalQuery = document.getElementById('globalSearch').value.trim().toLowerCase();
+        const category = document.getElementById('categoryFilter').value;
+
+        const rows = document.querySelectorAll('#productTable tbody tr');
+
+        rows.forEach(row => {
+
+            const text = row.innerText.toLowerCase();
+            const rowCategory = row.cells[2].textContent.trim();
+
+            const globalText = [row.cells[0], row.cells[1], row.cells[2]]
+                .map(cell => cell.textContent)
+                .join(' ')
+                .toLowerCase();
+            const matchesSearch = text.includes(input) && (!globalQuery || globalText.includes(globalQuery));
+            const matchesCategory = category === 'All Categories' || rowCategory === category;
+            row.style.display = matchesSearch && matchesCategory ? '' : 'none';
+
+        });
+
+    }
+
+
+    function searchInventory() {
+        const query = document.getElementById('globalSearch').value.trim().toLowerCase();
+        filterProducts();
+
+        const supplierRows = Array.from(document.querySelectorAll('#supplierTableBody tr'));
+        supplierRows.forEach(row => {
+            row.style.display = !query || row.innerText.toLowerCase().includes(query) ? '' : 'none';
+        });
+
+        if(!query) {
+            return;
+        }
+
+        const hasProductMatch = Array.from(document.querySelectorAll('#productTable tbody tr'))
+            .some(row => row.style.display !== 'none');
+        const hasSupplierMatch = supplierRows.some(row => row.style.display !== 'none');
+        showPage(!hasProductMatch && hasSupplierMatch && canAccess('suppliers') ? 'suppliers' : 'products');
+    }
+
+
+    /* PRODUCT MODAL */
+
+    function openProductForm() {
+        document.getElementById('productModal').style.display = 'grid';
+    }
+
+    function closeProductForm() {
+        document.getElementById('productModal').style.display = 'none';
+    }
+
+
+    /* ADD PRODUCT DEMO */
+
+    function addProduct() {
+
+        const name = document.getElementById('newProductName').value.trim();
+        const sku = document.getElementById('newProductSKU').value.trim();
+        const category = document.getElementById('newProductCategory').value;
+        const stockInput = document.getElementById('newProductStock').value;
+        const reorderInput = document.getElementById('newProductReorderLevel').value;
+        const stock = stockInput === '' ? 0 : Number(stockInput);
+        const reorderLevel = reorderInput === '' ? 20 : Number(reorderInput);
+
+        if(!name || !sku) {
+            alert('Please enter a product name and SKU.');
+            return;
+        }
+
+        if(!Number.isSafeInteger(stock) || stock < 0 ||
+                !Number.isSafeInteger(reorderLevel) || reorderLevel < 0) {
+            alert('Opening stock and reorder level must be whole numbers greater than or equal to zero.');
+            return;
+        }
+
+        const table = document.querySelector('#productTable tbody');
+        const duplicateSku = Array.from(table.rows).some(row =>
+            row.cells[1].textContent.trim().toLowerCase() === sku.toLowerCase()
+        );
+        const duplicateName = Array.from(table.rows).some(row =>
+            row.cells[0].textContent.trim().toLowerCase() === name.toLowerCase()
+        );
+
+        if(duplicateSku) {
+            alert('That SKU already exists. Please use a unique SKU.');
+            return;
+        }
+
+        if(duplicateName) {
+            alert('That product name already exists. Please use a unique product name.');
+            return;
+        }
+
+        const row = document.createElement('tr');
+        const productCell = document.createElement('td');
+        const productName = document.createElement('strong');
+        productName.textContent = name;
+        productCell.appendChild(productName);
+        row.appendChild(productCell);
+        [sku, category, String(stock), String(reorderLevel), 'Not Assigned'].forEach(value => {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+        const statusCell = document.createElement('td');
+        row.appendChild(statusCell);
+        table.appendChild(row);
+        updateProductStatus(row);
+
+        document.getElementById('newProductName').value = '';
+        document.getElementById('newProductSKU').value = '';
+        document.getElementById('newProductStock').value = '';
+        document.getElementById('newProductReorderLevel').value = '';
+        document.getElementById('newProductCategory').selectedIndex = 0;
+
+        closeProductForm();
+        syncProductOptions();
+        alert('Product added successfully!');
+    }
+
+
+    function findProductRow(productName) {
+        return Array.from(document.querySelectorAll('#productTable tbody tr')).find(row =>
+            row.cells[0].textContent.trim() === productName
+        );
+    }
+
+
+    function updateProductStatus(row) {
+        const stock = Number(row.cells[3].textContent);
+        const reorderLevel = Number(row.cells[4].textContent);
+        const badge = document.createElement('span');
+
+        if(stock <= 0) {
+            badge.className = 'badge badge-red';
+            badge.textContent = 'Out of Stock';
+        } else if(stock <= reorderLevel) {
+            badge.className = 'badge badge-orange';
+            badge.textContent = 'Low Stock';
+        } else {
+            badge.className = 'badge badge-green';
+            badge.textContent = 'Healthy';
+        }
+
+        row.cells[6].replaceChildren(badge);
+    }
+
+
+    function syncProductOptions() {
+        const rows = document.querySelectorAll('#productTable tbody tr');
+        const purchaseSelect = document.getElementById('purchaseProduct');
+        const saleSelect = document.getElementById('saleProduct');
+
+        [purchaseSelect, saleSelect].forEach(select => {
+            const selectedValue = select.value;
+            select.replaceChildren(new Option('Select Product', ''));
+
+            rows.forEach(row => {
+                const name = row.cells[0].textContent.trim();
+                const option = new Option(name, name);
+
+                if(select === saleSelect) {
+                    option.textContent = `${name} — ${row.cells[3].textContent} available`;
+                }
+
+                select.appendChild(option);
+            });
+
+            if(Array.from(select.options).some(option => option.value === selectedValue)) {
+                select.value = selectedValue;
+            }
+        });
+    }
+
+
+    function focusPurchaseForm() {
+        showPage('purchases');
+        document.getElementById('purchaseSupplier').focus();
+    }
+
+
+    function focusSaleForm() {
+        showPage('sales');
+        document.getElementById('saleCustomer').focus();
+    }
+
+
+    function recordPurchase() {
+        const supplier = document.getElementById('purchaseSupplier').value;
+        const product = document.getElementById('purchaseProduct').value;
+        const quantity = Number(document.getElementById('purchaseQuantity').value);
+        const unitCostValue = document.getElementById('purchaseUnitCost').value;
+        const unitCost = Number(unitCostValue);
+        const productRow = findProductRow(product);
+
+        if(!supplier || !product || !productRow) {
+            alert('Please select a supplier and product.');
+            return;
+        }
+
+        if(!Number.isSafeInteger(quantity) || quantity <= 0) {
+            alert('Enter a whole-number purchase quantity greater than zero.');
+            return;
+        }
+
+        if(unitCostValue === '' || !Number.isFinite(unitCost) || unitCost < 0) {
+            alert('Enter a valid unit cost of zero or more.');
+            return;
+        }
+        if(!Number.isFinite(quantity * unitCost)) {
+            alert('The purchase total is too large to record.');
+            return;
+        }
+
+        const referenceInput = document.getElementById('purchaseReference');
+        const reference = referenceInput.value.trim() ||
+            `PO-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`;
+        const row = document.createElement('tr');
+        const values = [
+            reference,
+            supplier,
+            new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+            String(quantity),
+            new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(quantity * unitCost)
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+        const statusCell = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = 'badge badge-green';
+        badge.textContent = 'Received';
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+        document.getElementById('purchaseTableBody').prepend(row);
+
+        productRow.cells[3].textContent = String(Number(productRow.cells[3].textContent) + quantity);
+        updateProductStatus(productRow);
+        referenceInput.value = '';
+        document.getElementById('purchaseProduct').value = '';
+        document.getElementById('purchaseQuantity').value = '';
+        document.getElementById('purchaseUnitCost').value = '';
+        syncProductOptions();
+        alert('Purchase recorded and stock updated.');
+    }
+
+
+    function completeSale() {
+        const customer = document.getElementById('saleCustomer').value.trim();
+        const product = document.getElementById('saleProduct').value;
+        const quantity = Number(document.getElementById('saleQuantity').value);
+        const productRow = findProductRow(product);
+
+        if(!customer || !product || !productRow) {
+            alert('Please enter a customer and select a product.');
+            return;
+        }
+
+        if(!Number.isSafeInteger(quantity) || quantity <= 0) {
+            alert('Enter a whole-number sale quantity greater than zero.');
+            return;
+        }
+
+        const stock = Number(productRow.cells[3].textContent);
+        if(quantity > stock) {
+            alert(`Only ${stock} units are available. Reduce the sale quantity.`);
+            return;
+        }
+
+        const referenceInput = document.getElementById('saleReference');
+        const reference = referenceInput.value.trim() ||
+            `INV-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`;
+        const row = document.createElement('tr');
+        const values = [reference, customer, product, String(quantity)];
+
+        values.forEach(value => {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+        const statusCell = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = 'badge badge-green';
+        badge.textContent = 'Completed';
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+        document.getElementById('salesTableBody').prepend(row);
+
+        productRow.cells[3].textContent = String(stock - quantity);
+        updateProductStatus(productRow);
+        document.getElementById('saleCustomer').value = '';
+        referenceInput.value = '';
+        document.getElementById('saleProduct').value = '';
+        document.getElementById('saleQuantity').value = '';
+        syncProductOptions();
+        alert('Sale completed and stock updated.');
+    }
+
+
+    function addSupplier() {
+        const name = window.prompt('Enter the supplier name:');
+        if(name === null) {
+            return;
+        }
+
+        const supplierName = typeof name === 'string' ? name.trim() : '';
+        if(!supplierName) {
+            alert('Supplier name cannot be empty.');
+            return;
+        }
+
+        const duplicateSupplier = Array.from(document.querySelectorAll('#supplierTableBody tr')).some(row =>
+            row.cells[0].textContent.trim().toLowerCase() === supplierName.toLowerCase()
+        );
+        if(duplicateSupplier) {
+            alert('That supplier already exists.');
+            return;
+        }
+
+        const contact = window.prompt('Enter a contact number or email:');
+        if(contact === null) {
+            return;
+        }
+        const contactText = typeof contact === 'string' ? contact.trim() : '';
+
+        const row = document.createElement('tr');
+        const nameCell = document.createElement('td');
+        const strong = document.createElement('strong');
+        strong.textContent = supplierName;
+        nameCell.appendChild(strong);
+        row.appendChild(nameCell);
+        [contactText || 'Not provided', '—', '0'].forEach(value => {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+        const performanceCell = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = 'badge badge-blue';
+        badge.textContent = 'New';
+        performanceCell.appendChild(badge);
+        row.appendChild(performanceCell);
+        document.getElementById('supplierTableBody').appendChild(row);
+
+        const supplierCount = document.getElementById('supplierCount');
+        supplierCount.textContent = String(Number(supplierCount.textContent) + 1);
+        const option = new Option(supplierName, supplierName);
+        document.getElementById('purchaseSupplier').appendChild(option);
+        alert('Supplier added successfully.');
+    }
+
+
+    function createPurchaseForRecommendation() {
+        showPage('purchases');
+        document.getElementById('purchaseSupplier').value = 'TechSource Ltd.';
+        document.getElementById('purchaseProduct').value = 'USB-C Hub';
+        document.getElementById('purchaseQuantity').value = '96';
+        document.getElementById('purchaseUnitCost').focus();
+    }
+
+
+    function saveSettings() {
+        const companyName = document.getElementById('companyName').value.trim();
+        const safetyDays = Number(document.getElementById('safetyDays').value);
+        if(!companyName || !Number.isInteger(safetyDays) || safetyDays < 0) {
+            alert('Enter a company name and a valid non-negative whole number of safety days.');
+            return;
+        }
+
+        window.smartStockSettings = {
+            companyName,
+            currency: document.getElementById('currencySetting').value,
+            safetyDays,
+            forecastPeriod: document.getElementById('forecastPeriod').value
+        };
+        alert('Settings saved for this session.');
+    }
+
+
+    function addUser() {
+        const name = window.prompt('Enter the user name:');
+        if(name === null) {
+            return;
+        }
+
+        const userName = typeof name === 'string' ? name.trim() : '';
+        if(!userName) {
+            alert('User name cannot be empty.');
+            return;
+        }
+
+        const email = window.prompt('Enter the user email address:');
+        if(email === null) {
+            return;
+        }
+
+        const userEmail = typeof email === 'string' ? email.trim() : '';
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail)) {
+            alert('Enter a valid email address.');
+            return;
+        }
+
+        const duplicateEmail = Array.from(document.querySelectorAll('#usersTableBody tr')).some(row =>
+            row.cells[1].textContent.trim().toLowerCase() === userEmail.toLowerCase()
+        );
+        if(duplicateEmail) {
+            alert('A user with that email address already exists.');
+            return;
+        }
+
+        const role = window.prompt('Enter the user role:', 'Inventory Manager');
+        if(role === null) {
+            return;
+        }
+
+        const row = document.createElement('tr');
+        const userRole = typeof role === 'string' ? role.trim() : '';
+        [userName, userEmail, userRole || 'User'].forEach(value => {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+        const statusCell = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = 'badge badge-green';
+        badge.textContent = 'Active';
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+        const actionCell = document.createElement('td');
+        actionCell.textContent = '—';
+        row.appendChild(actionCell);
+        document.getElementById('usersTableBody').appendChild(row);
+        alert('User added successfully.');
+    }
+
+
+    /* CLOSE MODAL WHEN CLICKING OUTSIDE */
+
+    document.getElementById('productModal').addEventListener('click', function(e) {
+
+        if(e.target === this) {
+            closeProductForm();
+        }
+
+    });
+
+
+    /* START: restore the session, or show the right login page */
+    applySavedStaff();
+    const savedRole = sessionStorage.getItem('smartStockRole');
+    if(Object.hasOwn(ROLES, savedRole || '') &&
+            sessionStorage.getItem('smartStockSession') === sessionStamp(savedRole)) {
+        showAuthenticatedApp(savedRole);
+    } else {
+        renderLoginPage();
+    }
+
+</script>
+
+</body>
+</html>
